@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SIP Calculator | OnlineToolsHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        /* Base Styles */
+
+        :root {
+
+            --primary: #2563EB;
+
+            --primary-dark: #1D4ED8;
+
+            --accent: #22C55E;
+
+            --text: #111827;
+
+            --text-light: #6B7280;
+
+            --bg: #F9FAFB;
+
+            --card-bg: #FFFFFF;
+
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+            --radius: 8px;
+
+            --transition: all 0.3s ease;
+
+        }
+
+
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+            background-color: var(--bg);
+
+            color: var(--text);
+
+            line-height: 1.6;
+
+        }
+
+
+
+        .container {
+
+            width: 100%;
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding: 0 20px;
+
+        }
+
+
+
+        .wide-container {
+
+            width: 100%;
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 0 20px;
+
+        }
+
+
+
+        a {
+
+            text-decoration: none;
+
+            color: inherit;
+
+        }
+
+
+
+        /* Header Styles */
+
+        .header {
+
+            background-color: var(--card-bg);
+
+            box-shadow: var(--shadow);
+
+            padding: 15px 0;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+        }
+
+
+
+        .header.sticky {
+
+            position: fixed;
+
+            width: 100%;
+
+            animation: slideDown 0.3s ease-out;
+
+        }
+
+
+
+        @keyframes slideDown {
+
+            from {
+
+                transform: translateY(-100%);
+
+            }
+
+            to {
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+
+        .header .container {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+        }
+
+
+
+        .text-logo h1 {
+
+            font-size: 1.5rem;
+
+            font-weight: 700;
+
+            color: var(--primary);
+
+            transition: var(--transition);
+
+        }
+
+
+
+        .text-logo:hover h1 {
+
+            color: var(--primary-dark);
+
+        }
+
+
+
+        .tagline {
+
+            font-size: 0.75rem;
+
+            color: var(--text-light);
+
+            margin-top: -5px;
+
+        }
+
+
+
+        .back-btn {
+
+            font-size: 1.5rem;
+
+            color: var(--primary);
+
+            transition: var(--transition);
+
+            padding: 5px;
+
+        }
+
+
+
+        .back-btn:hover {
+
+            color: var(--primary-dark);
+
+            transform: translateX(-3px);
+
+        }
+
+
+
+        /* Hero Section - Matching VAT Calculator */
+
+        .hero {
+
+            position: relative;
+
+            height: 400px;
+
+            overflow: hidden;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+
+        .hero-image {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            z-index: 1;
+
+        }
+
+
+
+        .hero-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            filter: blur(1px);
+
+        }
+
+
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            text-align: center;
+
+            color: black;
+
+            padding: 20px;
+
+            max-width: 800px;
+
+            margin: 0 auto;
+
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+
+        }
+
+
+
+        .hero h2 {
+
+            font-size: 2.5rem;
+
+            font-weight: 700;
+
+            margin-bottom: 20px;
+
+            line-height: 1.2;
+
+        }
+
+
+
+        .subheading {
+
+            font-size: 1.2rem;
+
+            margin-bottom: 30px;
+
+        }
+
+
+
+        /* Calculator Section - Wide Container */
+
+        .calculator-section {
+
+            padding: 60px 0;
+
+        }
+
+
+
+        .calculator-section h2 {
+
+            text-align: center;
+
+            font-size: 2rem;
+
+            margin-bottom: 40px;
+
+            position: relative;
+
+        }
+
+
+
+        .calculator-section h2::after {
+
+            content: '';
+
+            position: absolute;
+
+            bottom: -10px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 80px;
+
+            height: 3px;
+
+            background-color: var(--primary);
+
+        }
+
+
+
+        .calculator-container {
+
+            background-color: var(--card-bg);
+
+            border-radius: var(--radius);
+
+            padding: 40px;
+
+            box-shadow: var(--shadow);
+
+            width: 100%;
+
+            margin: 0 auto;
+
+        }
+
+
+
+        .calculator-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 30px;
+
+        }
+
+
+
+        @media (max-width: 768px) {
+
+            .calculator-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+
+        .input-group {
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+        .input-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: 500;
+
+            color: var(--text);
+
+        }
+
+
+
+        .input-group input, 
+
+        .input-group select {
+
+            width: 100%;
+
+            padding: 12px 15px;
+
+            border: 1px solid #ddd;
+
+            border-radius: var(--radius);
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 1rem;
+
+            transition: var(--transition);
+
+        }
+
+
+
+        .input-group input:focus, 
+
+        .input-group select:focus {
+
+            outline: none;
+
+            border-color: var(--primary);
+
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+
+        }
+
+
+
+        .range-slider {
+
+            width: 100%;
+
+            margin-top: 10px;
+
+        }
+
+
+
+        .range-values {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-top: 5px;
+
+            font-size: 0.8rem;
+
+            color: var(--text-light);
+
+        }
+
+
+
+        .btn-primary {
+
+            display: inline-block;
+
+            background-color: var(--primary);
+
+            color: white;
+
+            padding: 12px 24px;
+
+            border-radius: var(--radius);
+
+            font-weight: 500;
+
+            transition: var(--transition);
+
+            border: none;
+
+            cursor: pointer;
+
+            font-size: 1rem;
+
+            width: 100%;
+
+            margin-top: 10px;
+
+        }
+
+
+
+        .btn-primary:hover {
+
+            background-color: var(--primary-dark);
+
+            transform: translateY(-2px);
+
+        }
+
+
+
+        /* Results Section - Wide and Borderless */
+
+        .results-section {
+
+            width: 100%;
+
+            padding: 40px 0;
+
+            background-color: var(--bg);
+
+        }
+
+
+
+        .results {
+
+            width: 100%;
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 0 20px;
+
+        }
+
+
+
+        .result-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            padding: 12px 0;
+
+            max-width: 800px;
+
+            margin: 0 auto;
+
+        }
+
+
+
+        .result-label {
+
+            font-weight: 500;
+
+            color: var(--text);
+
+        }
+
+
+
+        .result-value {
+
+            font-weight: 600;
+
+            color: var(--primary);
+
+        }
+
+
+
+        .highlight {
+
+            background-color: #eff6ff;
+
+            padding: 15px;
+
+            border-radius: var(--radius);
+
+            margin: 20px auto;
+
+            max-width: 800px;
+
+        }
+
+
+
+        .highlight .result-value {
+
+            font-size: 1.2rem;
+
+        }
+
+
+
+        .chart-container {
+
+            width: 100%;
+
+            height: 300px;
+
+            margin: 30px auto 0;
+
+            position: relative;
+
+        }
+
+
+
+        /* Footer Styles */
+
+        .footer {
+
+            background-color: var(--card-bg);
+
+            padding: 60px 0 0;
+
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+
+        }
+
+
+
+        .footer .container {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 40px;
+
+        }
+
+
+
+        .footer h3 {
+
+            font-size: 1.2rem;
+
+            margin-bottom: 20px;
+
+            color: var(--text);
+
+        }
+
+
+
+        .footer-about p {
+
+            color: var(--text-light);
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+        .footer-links ul {
+
+            list-style: none;
+
+        }
+
+
+
+        .footer-links li {
+
+            margin-bottom: 10px;
+
+        }
+
+
+
+        .footer-links a {
+
+            color: var(--text-light);
+
+            transition: var(--transition);
+
+        }
+
+
+
+        .footer-links a:hover {
+
+            color: var(--primary);
+
+        }
+
+
+
+        .contact-email {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: var(--text-light);
+
+            transition: var(--transition);
+
+        }
+
+
+
+        .contact-email:hover {
+
+            color: var(--primary);
+
+        }
+
+
+
+        .footer-bottom {
+
+            text-align: center;
+
+            padding: 20px 0;
+
+            margin-top: 40px;
+
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+            color: var(--text-light);
+
+            font-size: 0.9rem;
+
+        }
+
+
+
+        /* Back to Top Button */
+
+        .back-to-top {
+
+            position: fixed;
+
+            bottom: 30px;
+
+            right: 30px;
+
+            width: 50px;
+
+            height: 50px;
+
+            border-radius: 50%;
+
+            background-color: var(--primary);
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+
+            border: none;
+
+            box-shadow: var(--shadow);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition: var(--transition);
+
+            z-index: 99;
+
+        }
+
+
+
+        .back-to-top.visible {
+
+            opacity: 1;
+
+            visibility: visible;
+
+        }
+
+
+
+        .back-to-top:hover {
+
+            background-color: var(--primary-dark);
+
+            transform: translateY(-3px);
+
+        }
+
+
+
+        /* Responsive Styles */
+
+        @media (max-width: 992px) {
+
+            .hero h2 {
+
+                font-size: 2rem;
+
+            }
+
+            
+
+            .subheading {
+
+                font-size: 1rem;
+
+            }
+
+        }
+
+
+
+        @media (max-width: 768px) {
+
+            .header .container {
+
+                flex-direction: column;
+
+                align-items: center;
+
+                gap: 15px;
+
+            }
+
+            
+
+            .hero {
+
+                height: 350px;
+
+            }
+
+            
+
+            .hero h2 {
+
+                font-size: 1.8rem;
+
+            }
+
+            
+
+            .calculator-container {
+
+                padding: 25px;
+
+            }
+
+        }
+
+
+
+        @media (max-width: 576px) {
+
+            .hero {
+
+                height: 300px;
+
+            }
+
+            
+
+            .hero h2 {
+
+                font-size: 1.5rem;
+
+            }
+
+            
+
+            .footer .container {
+
+                grid-template-columns: 1fr;
+
+                gap: 30px;
+
+            }
+
+            
+
+            .footer-about, .footer-links, .footer-contact {
+
+                text-align: center;
+
+            }
+
+            
+
+            .contact-email {
+
+                justify-content: center;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header class="header sticky">
+
+        <div class="container">
+
+            <div class="logo">
+
+                <a href="index.html" class="text-logo">
+
+                    <h1>OnlineToolsHub</h1>
+
+                    <p class="tagline">Smart & Simple Solutions</p>
+
+                </a>
+
+            </div>
+
+            <div class="header-right">
+
+                <a href="index.html" class="back-btn">
+
+                    <i class="fas fa-arrow-left"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <section class="hero">
+
+        <div class="hero-image">
+
+            <img src="assets/sip-calculator-hero.jpg" alt="SIP Calculator Background">
+
+        </div>
+
+        <div class="hero-content">
+
+            <h2>SIP Calculator</h2>
+
+            <p class="subheading">Calculate your Systematic Investment Plan returns and see how small regular investments can grow over time.</p>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="calculator-section">
+
+        <div class="wide-container">
+
+            <h2>Calculate SIP Returns</h2>
+
+            <div class="calculator-container">
+
+                <div class="calculator-grid">
+
+                    <div class="calculator-form">
+
+                        <div class="input-group">
+
+                            <label for="monthly-investment">Monthly Investment (Rs)</label>
+
+                            <input type="number" id="monthly-investment" placeholder="Enter amount" min="500" step="500" value="5000">
+
+                            <input type="range" id="monthly-investment-range" min="500" max="100000" step="500" value="5000" class="range-slider">
+
+                            <div class="range-values">
+
+                                <span>500</span>
+
+                                <span>1L</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="investment-period">Investment Period (years)</label>
+
+                            <input type="number" id="investment-period" placeholder="Enter years" min="1" max="40" step="1" value="10">
+
+                            <input type="range" id="investment-period-range" min="1" max="40" step="1" value="10" class="range-slider">
+
+                            <div class="range-values">
+
+                                <span>1 yr</span>
+
+                                <span>40 yrs</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="expected-return">Expected Return (% p.a.)</label>
+
+                            <input type="number" id="expected-return" placeholder="Enter percentage" min="1" max="30" step="0.1" value="12">
+
+                            <input type="range" id="expected-return-range" min="1" max="30" step="0.1" value="12" class="range-slider">
+
+                            <div class="range-values">
+
+                                <span>1%</span>
+
+                                <span>30%</span>
+
+                            </div>
+
+                        </div>
+
+                        <button id="calculate-btn" class="btn-primary">
+
+                            <i class="fas fa-calculator"></i> Calculate Returns
+
+                        </button>
+
+                    </div>
+
+                    <div class="calculator-info">
+
+                        <h3>About SIP</h3>
+
+                        <p>A Systematic Investment Plan (SIP) is an investment strategy where you invest a fixed amount regularly in mutual funds.</p>
+
+                        <div class="highlight">
+
+                            <p><strong>Power of Compounding:</strong></p>
+
+                            <ul style="list-style-type: none; margin-top: 10px;">
+
+                                <li>Rs 5,000/month for 20 years at 12%</li>
+
+                                <li>Total invested: Rs 12 lakhs</li>
+
+                                <li>Estimated value: Rs 50 lakhs</li>
+
+                            </ul>
+
+                        </div>
+
+                        <div class="highlight" style="margin-top: 20px;">
+
+                            <p><strong>Historical Returns:</strong></p>
+
+                            <ul style="list-style-type: none; margin-top: 10px;">
+
+                                <li>Large Cap Funds: 10-14%</li>
+
+                                <li>Mid Cap Funds: 12-16%</li>
+
+                                <li>Small Cap Funds: 14-18%</li>
+
+                                <li>Debt Funds: 6-9%</li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="results-section" id="results-section" style="display: none;">
+
+        <div class="wide-container">
+
+            <h2 style="text-align: center; margin-bottom: 30px;">SIP Projection Results</h2>
+
+            <div class="results">
+
+                <div class="result-item">
+
+                    <span class="result-label">Monthly Investment:</span>
+
+                    <span class="result-value" id="result-monthly-investment">Rs 0</span>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span class="result-label">Investment Period:</span>
+
+                    <span class="result-value" id="result-investment-period">0 years</span>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span class="result-label">Expected Return:</span>
+
+                    <span class="result-value" id="result-expected-return">0%</span>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span class="result-label">Total Invested Amount:</span>
+
+                    <span class="result-value" id="result-total-invested">Rs 0</span>
+
+                </div>
+
+                <div class="highlight">
+
+                    <div class="result-item">
+
+                        <span class="result-label">Estimated Returns:</span>
+
+                        <span class="result-value" id="result-estimated-returns">Rs 0</span>
+
+                    </div>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span class="result-label">Total Value:</span>
+
+                    <span class="result-value" id="result-total-value">Rs 0</span>
+
+                </div>
+
+                
+
+                <div class="chart-container">
+
+                    <canvas id="sipChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-about">
+
+                <h3>About OnlineToolsHub</h3>
+
+                <p>We provide free, simple online tools to help with your daily calculations and conversions. No registration required, just instant results.</p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Popular Calculators</h3>
+
+                <ul>
+
+                    <li><a href="sip-calculator.html">SIP Calculator</a></li>
+
+                    <li><a href="emi-calculator.html">EMI Calculator</a></li>
+
+                    <li><a href="vat-calculator.html">VAT Calculator</a></li>
+
+                    <li><a href="ppf-calculator.html">PPF Calculator</a></li>
+
+                </ul>
+
+            </div>
+
+            <div class="footer-contact">
+
+                <h3>Contact</h3>
+
+                <a href="mailto:sidbatala@gmail.com" class="contact-email">
+
+                    <i class="fas fa-envelope"></i> sidbatala@gmail.com
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>&copy; <span id="year"></span> OnlineToolsHub. All rights reserved.</p>
+
+        </div>
+
+    </footer>
+
+
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+
+        <i class="fas fa-chevron-up"></i>
+
+    </button>
+
+
+
+    <!-- Include Chart.js for visualization -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        // Set current year in footer
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+
+
+        // Back to top button
+
+        const backToTopButton = document.getElementById('back-to-top');
+
+        
+
+        window.addEventListener('scroll', () => {
+
+            if (window.pageYOffset > 300) {
+
+                backToTopButton.classList.add('visible');
+
+            } else {
+
+                backToTopButton.classList.remove('visible');
+
+            }
+
+        });
+
+        
+
+        backToTopButton.addEventListener('click', () => {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: 'smooth'
+
+            });
+
+        });
+
+
+
+        // SIP Calculator functionality
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Get DOM elements
+
+            const monthlyInvestmentInput = document.getElementById('monthly-investment');
+
+            const monthlyInvestmentRange = document.getElementById('monthly-investment-range');
+
+            const investmentPeriodInput = document.getElementById('investment-period');
+
+            const investmentPeriodRange = document.getElementById('investment-period-range');
+
+            const expectedReturnInput = document.getElementById('expected-return');
+
+            const expectedReturnRange = document.getElementById('expected-return-range');
+
+            const calculateBtn = document.getElementById('calculate-btn');
+
+            const resultsSection = document.getElementById('results-section');
+
+            let sipChart = null;
+
+            
+
+            // Sync range sliders with input fields
+
+            monthlyInvestmentInput.addEventListener('input', function() {
+
+                monthlyInvestmentRange.value = this.value;
+
+            });
+
+            
+
+            monthlyInvestmentRange.addEventListener('input', function() {
+
+                monthlyInvestmentInput.value = this.value;
+
+            });
+
+            
+
+            investmentPeriodInput.addEventListener('input', function() {
+
+                investmentPeriodRange.value = this.value;
+
+            });
+
+            
+
+            investmentPeriodRange.addEventListener('input', function() {
+
+                investmentPeriodInput.value = this.value;
+
+            });
+
+            
+
+            expectedReturnInput.addEventListener('input', function() {
+
+                expectedReturnRange.value = this.value;
+
+            });
+
+            
+
+            expectedReturnRange.addEventListener('input', function() {
+
+                expectedReturnInput.value = this.value;
+
+            });
+
+            
+
+            // Calculate SIP returns
+
+            calculateBtn.addEventListener('click', function() {
+
+                const monthlyInvestment = parseFloat(monthlyInvestmentInput.value) || 0;
+
+                const investmentPeriod = parseFloat(investmentPeriodInput.value) || 0;
+
+                const expectedReturn = parseFloat(expectedReturnInput.value) || 0;
+
+                
+
+                if (monthlyInvestment <= 0 || investmentPeriod <= 0 || expectedReturn <= 0) {
+
+                    alert('Please enter valid values for all fields');
+
+                    return;
+
+                }
+
+                
+
+                // Calculate SIP returns
+
+                const months = investmentPeriod * 12;
+
+                const monthlyRate = expectedReturn / 12 / 100;
+
+                const totalInvested = monthlyInvestment * months;
+
+                
+
+                // Future Value = P * [(1 + r)^n - 1] / r * (1 + r)
+
+                const futureValue = monthlyInvestment * 
+
+                                  (Math.pow(1 + monthlyRate, months) - 1) / 
+
+                                  monthlyRate * 
+
+                                  (1 + monthlyRate);
+
+                
+
+                const estimatedReturns = futureValue - totalInvested;
+
+                
+
+                // Update results
+
+                document.getElementById('result-monthly-investment').textContent = formatCurrency(monthlyInvestment);
+
+                document.getElementById('result-investment-period').textContent = investmentPeriod + ' years (' + months + ' months)';
+
+                document.getElementById('result-expected-return').textContent = expectedReturn.toFixed(2) + '%';
+
+                document.getElementById('result-total-invested').textContent = formatCurrency(totalInvested);
+
+                document.getElementById('result-estimated-returns').textContent = formatCurrency(estimatedReturns);
+
+                document.getElementById('result-total-value').textContent = formatCurrency(futureValue);
+
+                
+
+                // Generate chart data
+
+                generateChartData(monthlyInvestment, investmentPeriod, expectedReturn);
+
+                
+
+                // Show results
+
+                resultsSection.style.display = 'block';
+
+                
+
+                // Scroll to results
+
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            });
+
+            
+
+            // Format currency with Rs symbol
+
+            function formatCurrency(amount) {
+
+                return 'Rs ' + amount.toFixed(0).replace(/\d(?=(\d{3})+$)/g, '$&,');
+
+            }
+
+            
+
+            // Generate chart data
+
+            function generateChartData(monthlyInvestment, years, rate) {
+
+                const ctx = document.getElementById('sipChart').getContext('2d');
+
+                
+
+                // Destroy previous chart if exists
+
+                if (sipChart) {
+
+                    sipChart.destroy();
+
+                }
+
+                
+
+                // Prepare data for each year
+
+                const labels = [];
+
+                const investedData = [];
+
+                const returnsData = [];
+
+                const totalData = [];
+
+                
+
+                let totalInvested = 0;
+
+                let totalValue = 0;
+
+                const monthlyRate = rate / 12 / 100;
+
+                
+
+                for (let year = 1; year <= years; year++) {
+
+                    const months = year * 12;
+
+                    totalInvested = monthlyInvestment * months;
+
+                    
+
+                    // Calculate future value for this year
+
+                    totalValue = monthlyInvestment * 
+
+                               (Math.pow(1 + monthlyRate, months) - 1) / 
+
+                               monthlyRate * 
+
+                               (1 + monthlyRate);
+
+                    
+
+                    labels.push('Year ' + year);
+
+                    investedData.push(totalInvested);
+
+                    returnsData.push(totalValue - totalInvested);
+
+                    totalData.push(totalValue);
+
+                }
+
+                
+
+                // Create chart
+
+                sipChart = new Chart(ctx, {
+
+                    type: 'bar',
+
+                    data: {
+
+                        labels: labels,
+
+                        datasets: [
+
+                            {
+
+                                label: 'Invested Amount',
+
+                                data: investedData,
+
+                                backgroundColor: '#2563EB',
+
+                                borderColor: '#1D4ED8',
+
+                                borderWidth: 1
+
+                            },
+
+                            {
+
+                                label: 'Returns',
+
+                                data: returnsData,
+
+                                backgroundColor: '#22C55E',
+
+                                borderColor: '#16A34A',
+
+                                borderWidth: 1
+
+                            }
+
+                        ]
+
+                    },
+
+                    options: {
+
+                        responsive: true,
+
+                        scales: {
+
+                            x: {
+
+                                stacked: true,
+
+                            },
+
+                            y: {
+
+                                stacked: true,
+
+                                ticks: {
+
+                                    callback: function(value) {
+
+                                        return 'Rs ' + value.toLocaleString();
+
+                                    }
+
+                                }
+
+                            }
+
+                        },
+
+                        plugins: {
+
+                            tooltip: {
+
+                                callbacks: {
+
+                                    label: function(context) {
+
+                                        let label = context.dataset.label || '';
+
+                                        if (label) {
+
+                                            label += ': ';
+
+                                        }
+
+                                        label += 'Rs ' + context.raw.toLocaleString();
+
+                                        return label;
+
+                                    },
+
+                                    afterLabel: function(context) {
+
+                                        if (context.datasetIndex === 1) {
+
+                                            const invested = investedData[context.dataIndex];
+
+                                            const returns = returnsData[context.dataIndex];
+
+                                            const percentage = (returns / invested * 100).toFixed(1);
+
+                                            return 'Return: ' + percentage + '% of investment';
+
+                                        }
+
+                                    }
+
+                                }
+
+                            },
+
+                            legend: {
+
+                                position: 'top',
+
+                            },
+
+                            title: {
+
+                                display: true,
+
+                                text: 'SIP Growth Over Time'
+
+                            }
+
+                        }
+
+                    }
+
+                });
+
+            }
+
+            
+
+            // Calculate on Enter key press
+
+            monthlyInvestmentInput.addEventListener('keypress', function(e) {
+
+                if (e.key === 'Enter') {
+
+                    calculateBtn.click();
+
+                }
+
+            });
+
+            
+
+            investmentPeriodInput.addEventListener('keypress', function(e) {
+
+                if (e.key === 'Enter') {
+
+                    calculateBtn.click();
+
+                }
+
+            });
+
+            
+
+            expectedReturnInput.addEventListener('keypress', function(e) {
+
+                if (e.key === 'Enter') {
+
+                    calculateBtn.click();
+
+                }
+
+            });
+
+            
+
+            // Calculate on slider change
+
+            monthlyInvestmentRange.addEventListener('change', function() {
+
+                calculateBtn.click();
+
+            });
+
+            
+
+            investmentPeriodRange.addEventListener('change', function() {
+
+                calculateBtn.click();
+
+            });
+
+            
+
+            expectedReturnRange.addEventListener('change', function() {
+
+                calculateBtn.click();
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

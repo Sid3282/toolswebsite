@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregnancy Calculator | OnlineToolsHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --accent: #22C55E;
+            --text: #111827;
+            --text-light: #6B7280;
+            --bg: #F9FAFB;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .wide-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header.sticky {
+            position: fixed;
+            width: 100%;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .text-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .text-logo:hover h1 {
+            color: var(--primary-dark);
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        .back-btn {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-dark);
+            transform: translateX(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(1px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: black;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .subheading {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Calculator Section - Wide Container */
+        .calculator-section {
+            padding: 60px 0;
+        }
+
+        .calculator-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .calculator-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .calculator-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus, 
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        .radio-group {
+            margin-bottom: 20px;
+        }
+
+        .radio-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input {
+            margin: 0;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Results Section - Wide and Borderless */
+        .results-section {
+            width: 100%;
+            padding: 40px 0;
+            background-color: var(--bg);
+        }
+
+        .results {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .result-label {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .result-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .highlight {
+            background-color: #eff6ff;
+            padding: 15px;
+            border-radius: var(--radius);
+            margin: 20px auto;
+            max-width: 800px;
+        }
+
+        .highlight .result-value {
+            font-size: 1.2rem;
+        }
+
+        .timeline {
+            width: 100%;
+            margin: 30px auto 0;
+            max-width: 800px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-week {
+            font-weight: 500;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: var(--card-bg);
+            padding: 60px 0 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .footer-about p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .contact-email:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .subheading {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .calculator-container {
+                padding: 25px;
+            }
+            
+            .radio-options {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 300px;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .footer .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-about, .footer-links, .footer-contact {
+                text-align: center;
+            }
+            
+            .contact-email {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header sticky">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" class="text-logo">
+                    <h1>OnlineToolsHub</h1>
+                    <p class="tagline">Smart & Simple Solutions</p>
+                </a>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-image">
+            <img src="assets/pregnancy-calculator-hero.jpg" alt="Pregnancy Calculator Background">
+        </div>
+        <div class="hero-content">
+            <h2>Pregnancy Calculator</h2>
+            <p class="subheading">Calculate your due date, pregnancy timeline, and important milestones.</p>
+        </div>
+    </section>
+
+    <section class="calculator-section">
+        <div class="wide-container">
+            <h2>Calculate Your Pregnancy Timeline</h2>
+            <div class="calculator-container">
+                <div class="calculator-grid">
+                    <div class="calculator-form">
+                        <div class="radio-group">
+                            <label>Calculation Method</label>
+                            <div class="radio-options">
+                                <div class="radio-option">
+                                    <input type="radio" id="lmp-method" name="method" value="lmp" checked>
+                                    <label for="lmp-method">Last Menstrual Period</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="conception-method" name="method" value="conception">
+                                    <label for="conception-method">Conception Date</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-group" id="lmp-date-group">
+                            <label for="lmp-date">First Day of Last Period</label>
+                            <input type="date" id="lmp-date">
+                        </div>
+                        <div class="input-group" id="conception-date-group" style="display: none;">
+                            <label for="conception-date">Conception Date</label>
+                            <input type="date" id="conception-date">
+                        </div>
+                        <div class="input-group">
+                            <label for="cycle-length">Average Cycle Length (days)</label>
+                            <input type="number" id="cycle-length" min="21" max="45" value="28">
+                        </div>
+                        <button id="calculate-btn" class="btn-primary">
+                            <i class="fas fa-baby"></i> Calculate Due Date
+                        </button>
+                    </div>
+                    <div class="calculator-info">
+                        <h3>About Pregnancy Calculator</h3>
+                        <p>This calculator estimates your due date based on either your last menstrual period or conception date, following the standard Naegele's rule.</p>
+                        <div class="highlight">
+                            <p><strong>Key Pregnancy Milestones:</strong></p>
+                            <ul style="list-style-type: none; margin-top: 10px;">
+                                <li>First Trimester: Weeks 1-12</li>
+                                <li>Second Trimester: Weeks 13-26</li>
+                                <li>Third Trimester: Weeks 27-40</li>
+                            </ul>
+                        </div>
+                        <div class="highlight" style="margin-top: 20px;">
+                            <p><strong>Important Notes:</strong></p>
+                            <ul style="list-style-type: none; margin-top: 10px;">
+                                <li>Only 5% of babies are born on their due date</li>
+                                <li>Most births occur within 2 weeks before or after</li>
+                                <li>Always consult with your healthcare provider</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="results-section" id="results-section" style="display: none;">
+        <div class="wide-container">
+            <h2 style="text-align: center; margin-bottom: 30px;">Your Pregnancy Timeline</h2>
+            <div class="results">
+                <div class="result-item">
+                    <span class="result-label">Calculation Method:</span>
+                    <span class="result-value" id="result-method">Last Menstrual Period</span>
+                </div>
+                <div class="result-item" id="result-lmp-item">
+                    <span class="result-label">Last Menstrual Period:</span>
+                    <span class="result-value" id="result-lmp-date">Not provided</span>
+                </div>
+                <div class="result-item" id="result-conception-item" style="display: none;">
+                    <span class="result-label">Conception Date:</span>
+                    <span class="result-value" id="result-conception-date">Not provided</span>
+                </div>
+                <div class="highlight">
+                    <div class="result-item">
+                        <span class="result-label">Estimated Due Date:</span>
+                        <span class="result-value" id="result-due-date">Not calculated</span>
+                    </div>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Current Pregnancy Week:</span>
+                    <span class="result-value" id="result-current-week">Not calculated</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Days Remaining:</span>
+                    <span class="result-value" id="result-days-remaining">Not calculated</span>
+                </div>
+                
+                <div class="timeline">
+                    <h3 style="text-align: center; margin: 40px 0 20px;">Pregnancy Timeline</h3>
+                    <div class="timeline-item">
+                        <span class="timeline-week">First Trimester (Weeks 1-12):</span>
+                        <span class="timeline-date" id="timeline-first-trimester">-</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-week">Second Trimester (Weeks 13-26):</span>
+                        <span class="timeline-date" id="timeline-second-trimester">-</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-week">Third Trimester (Weeks 27-40):</span>
+                        <span class="timeline-date" id="timeline-third-trimester">-</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-week">12-Week Scan:</span>
+                        <span class="timeline-date" id="timeline-12week-scan">-</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-week">20-Week Anatomy Scan:</span>
+                        <span class="timeline-date" id="timeline-20week-scan">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-about">
+                <h3>About OnlineToolsHub</h3>
+                <p>We provide free, simple online tools to help with your daily calculations and conversions. No registration required, just instant results.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Health Calculators</h3>
+                <ul>
+                    <li><a href="pregnancy-calculator.html">Pregnancy Calculator</a></li>
+                    <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                    <li><a href="bmr-calculator.html">BMR Calculator</a></li>
+                    <li><a href="ovulation-calculator.html">Ovulation Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <a href="mailto:sidbatala@gmail.com" class="contact-email">
+                    <i class="fas fa-envelope"></i> sidbatala@gmail.com
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> OnlineToolsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Pregnancy Calculator functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const methodInputs = document.querySelectorAll('input[name="method"]');
+            const lmpDateGroup = document.getElementById('lmp-date-group');
+            const conceptionDateGroup = document.getElementById('conception-date-group');
+            const lmpDateInput = document.getElementById('lmp-date');
+            const conceptionDateInput = document.getElementById('conception-date');
+            const cycleLengthInput = document.getElementById('cycle-length');
+            const calculateBtn = document.getElementById('calculate-btn');
+            const resultsSection = document.getElementById('results-section');
+            
+            // Set default dates to today and 28 days ago
+            const today = new Date();
+            const lmpDefaultDate = new Date();
+            lmpDefaultDate.setDate(today.getDate() - 28);
+            
+            // Format dates for input fields (YYYY-MM-DD)
+            function formatDateForInput(date) {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+            
+            lmpDateInput.value = formatDateForInput(lmpDefaultDate);
+            conceptionDateInput.value = formatDateForInput(today);
+            
+            // Toggle date input based on selected method
+            methodInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    if (this.value === 'lmp') {
+                        lmpDateGroup.style.display = 'block';
+                        conceptionDateGroup.style.display = 'none';
+                        document.getElementById('result-method').textContent = 'Last Menstrual Period';
+                        document.getElementById('result-lmp-item').style.display = 'flex';
+                        document.getElementById('result-conception-item').style.display = 'none';
+                    } else {
+                        lmpDateGroup.style.display = 'none';
+                        conceptionDateGroup.style.display = 'block';
+                        document.getElementById('result-method').textContent = 'Conception Date';
+                        document.getElementById('result-lmp-item').style.display = 'none';
+                        document.getElementById('result-conception-item').style.display = 'flex';
+                    }
+                });
+            });
+            
+            // Calculate pregnancy timeline
+            calculateBtn.addEventListener('click', function() {
+                const method = document.querySelector('input[name="method"]:checked').value;
+                const cycleLength = parseInt(cycleLengthInput.value) || 28;
+                let lmpDate, conceptionDate, dueDate;
+                
+                if (method === 'lmp') {
+                    lmpDate = new Date(lmpDateInput.value);
+                    if (isNaN(lmpDate.getTime())) {
+                        alert('Please enter a valid last menstrual period date');
+                        return;
+                    }
+                    conceptionDate = new Date(lmpDate);
+                    conceptionDate.setDate(lmpDate.getDate() + 14); // Approximate conception 2 weeks after LMP
+                    
+                    // Naegele's rule: Due date = LMP + 1 year - 3 months + 7 days
+                    dueDate = new Date(lmpDate);
+                    dueDate.setFullYear(lmpDate.getFullYear() + 1);
+                    dueDate.setMonth(lmpDate.getMonth() - 3);
+                    dueDate.setDate(lmpDate.getDate() + 7);
+                    
+                    // Adjust for cycle length (standard calculation assumes 28-day cycle)
+                    if (cycleLength !== 28) {
+                        const adjustment = cycleLength - 28;
+                        dueDate.setDate(dueDate.getDate() + adjustment);
+                    }
+                    
+                    document.getElementById('result-lmp-date').textContent = formatDate(lmpDate);
+                } else {
+                    conceptionDate = new Date(conceptionDateInput.value);
+                    if (isNaN(conceptionDate.getTime())) {
+                        alert('Please enter a valid conception date');
+                        return;
+                    }
+                    lmpDate = new Date(conceptionDate);
+                    lmpDate.setDate(conceptionDate.getDate() - 14); // Approximate LMP 2 weeks before conception
+                    
+                    // Due date = Conception date + 266 days (38 weeks)
+                    dueDate = new Date(conceptionDate);
+                    dueDate.setDate(conceptionDate.getDate() + 266);
+                    
+                    document.getElementById('result-conception-date').textContent = formatDate(conceptionDate);
+                }
+                
+                // Calculate current week and days remaining
+                const today = new Date();
+                const pregnancyStart = new Date(lmpDate);
+                const daysPassed = Math.floor((today - pregnancyStart) / (1000 * 60 * 60 * 24));
+                const currentWeek = Math.floor(daysPassed / 7);
+                const daysRemaining = Math.floor((dueDate - today) / (1000 * 60 * 60 * 24));
+                
+                // Calculate trimester dates
+                const firstTrimesterEnd = new Date(pregnancyStart);
+                firstTrimesterEnd.setDate(pregnancyStart.getDate() + 7 * 12);
+                
+                const secondTrimesterEnd = new Date(pregnancyStart);
+                secondTrimesterEnd.setDate(pregnancyStart.getDate() + 7 * 26);
+                
+                const thirdTrimesterEnd = new Date(pregnancyStart);
+                thirdTrimesterEnd.setDate(pregnancyStart.getDate() + 7 * 40);
+                
+                // Calculate scan dates
+                const scan12Week = new Date(pregnancyStart);
+                scan12Week.setDate(pregnancyStart.getDate() + 7 * 12);
+                
+                const scan20Week = new Date(pregnancyStart);
+                scan20Week.setDate(pregnancyStart.getDate() + 7 * 20);
+                
+                // Update results
+                document.getElementById('result-due-date').textContent = formatDate(dueDate);
+                document.getElementById('result-current-week').textContent = currentWeek > 0 ? 
+                    `${currentWeek} weeks (${daysPassed} days)` : 'Not yet pregnant';
+                document.getElementById('result-days-remaining').textContent = daysRemaining > 0 ? 
+                    `${daysRemaining} days` : 'Congratulations! Your baby is due any day now';
+                
+                // Update timeline
+                document.getElementById('timeline-first-trimester').textContent = 
+                    `${formatDate(pregnancyStart)} to ${formatDate(firstTrimesterEnd)}`;
+                document.getElementById('timeline-second-trimester').textContent = 
+                    `${formatDate(firstTrimesterEnd)} to ${formatDate(secondTrimesterEnd)}`;
+                document.getElementById('timeline-third-trimester').textContent = 
+                    `${formatDate(secondTrimesterEnd)} to ${formatDate(thirdTrimesterEnd)}`;
+                document.getElementById('timeline-12week-scan').textContent = formatDate(scan12Week);
+                document.getElementById('timeline-20week-scan').textContent = formatDate(scan20Week);
+                
+                // Show results
+                resultsSection.style.display = 'block';
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+            
+            // Format date for display (Month Day, Year)
+            function formatDate(date) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return date.toLocaleDateString('en-US', options);
+            }
+            
+            // Calculate on Enter key press
+            lmpDateInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateBtn.click();
+                }
+            });
+            
+            conceptionDateInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateBtn.click();
+                }
+            });
+            
+            cycleLengthInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

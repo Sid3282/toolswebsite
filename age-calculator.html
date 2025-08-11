@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator | OnlineToolsHub</title>
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --accent: #22C55E;
+            --text: #111827;
+            --text-light: #6B7280;
+            --bg: #F9FAFB;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .wide-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header.sticky {
+            position: fixed;
+            width: 100%;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .text-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .text-logo:hover h1 {
+            color: var(--primary-dark);
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        .back-btn {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-dark);
+            transform: translateX(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(1px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: black;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .subheading {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Calculator Section - Wide Container */
+        .calculator-section {
+            padding: 60px 0;
+        }
+
+        .calculator-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .calculator-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .calculator-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Results Section - Wide and Borderless */
+        .results-section {
+            width: 100%;
+            padding: 40px 0;
+            background-color: var(--bg);
+        }
+
+        .results {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .result-label {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .result-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .highlight {
+            background-color: #eff6ff;
+            padding: 15px;
+            border-radius: var(--radius);
+            margin: 20px auto;
+            max-width: 800px;
+        }
+
+        .highlight .result-value {
+            font-size: 1.2rem;
+        }
+
+        .milestones {
+            width: 100%;
+            margin: 30px auto 0;
+            max-width: 800px;
+        }
+
+        .milestone {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .milestone:last-child {
+            border-bottom: none;
+        }
+
+        .milestone-name {
+            font-weight: 500;
+        }
+
+        .milestone-date {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: var(--card-bg);
+            padding: 60px 0 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .footer-about p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .contact-email:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .subheading {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .calculator-container {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 300px;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .footer .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-about, .footer-links, .footer-contact {
+                text-align: center;
+            }
+            
+            .contact-email {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header sticky">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" class="text-logo">
+                    <h1>OnlineToolsHub</h1>
+                    <p class="tagline">Smart & Simple Solutions</p>
+                </a>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-image">
+            <img src="assets/age-calculator-hero.jpg" alt="Age Calculator Background">
+        </div>
+        <div class="hero-content">
+            <h2>Age Calculator</h2>
+            <p class="subheading">Calculate your exact age in years, months, days and see important life milestones.</p>
+        </div>
+    </section>
+
+    <section class="calculator-section">
+        <div class="wide-container">
+            <h2>Calculate Your Exact Age</h2>
+            <div class="calculator-container">
+                <div class="calculator-grid">
+                    <div class="calculator-form">
+                        <div class="input-group">
+                            <label for="birth-date">Birth Date</label>
+                            <input type="date" id="birth-date">
+                        </div>
+                        <div class="input-group">
+                            <label for="as-of-date">As of Date (optional)</label>
+                            <input type="date" id="as-of-date" placeholder="Leave blank for current date">
+                        </div>
+                        <button id="calculate-btn" class="btn-primary">
+                            <i class="fas fa-calculator"></i> Calculate Age
+                        </button>
+                    </div>
+                    <div class="calculator-info">
+                        <h3>About Age Calculator</h3>
+                        <p>This calculator determines your exact age based on your birth date and a target date (or current date if none specified).</p>
+                        <div class="highlight">
+                            <p><strong>Interesting Age Facts:</strong></p>
+                            <ul style="list-style-type: none; margin-top: 10px;">
+                                <li>Average human lifespan: 72.6 years</li>
+                                <li>Days in average lifetime: ~26,500</li>
+                                <li>Hours in average lifetime: ~636,000</li>
+                            </ul>
+                        </div>
+                        <div class="highlight" style="margin-top: 20px;">
+                            <p><strong>Common Uses:</strong></p>
+                            <ul style="list-style-type: none; margin-top: 10px;">
+                                <li>Age verification</li>
+                                <li>School enrollment</li>
+                                <li>Retirement planning</li>
+                                <li>Life milestone tracking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="results-section" id="results-section" style="display: none;">
+        <div class="wide-container">
+            <h2 style="text-align: center; margin-bottom: 30px;">Your Age Calculation Results</h2>
+            <div class="results">
+                <div class="result-item">
+                    <span class="result-label">Birth Date:</span>
+                    <span class="result-value" id="result-birth-date">Not provided</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">As of Date:</span>
+                    <span class="result-value" id="result-as-of-date">Current date</span>
+                </div>
+                <div class="highlight">
+                    <div class="result-item">
+                        <span class="result-label">Your Exact Age:</span>
+                        <span class="result-value" id="result-exact-age">Not calculated</span>
+                    </div>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Age in Years:</span>
+                    <span class="result-value" id="result-years">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Age in Months:</span>
+                    <span class="result-value" id="result-months">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Age in Days:</span>
+                    <span class="result-value" id="result-days">0</span>
+                </div>
+                
+                <div class="milestones">
+                    <h3 style="text-align: center; margin: 40px 0 20px;">Life Milestones</h3>
+                    <div class="milestone">
+                        <span class="milestone-name">Next Birthday:</span>
+                        <span class="milestone-date" id="milestone-next-birthday">-</span>
+                    </div>
+                    <div class="milestone">
+                        <span class="milestone-name">Half Birthday:</span>
+                        <span class="milestone-date" id="milestone-half-birthday">-</span>
+                    </div>
+                    <div class="milestone">
+                        <span class="milestone-name">10,000 Days Old:</span>
+                        <span class="milestone-date" id="milestone-10000-days">-</span>
+                    </div>
+                    <div class="milestone">
+                        <span class="milestone-name">18th Birthday:</span>
+                        <span class="milestone-date" id="milestone-18-years">-</span>
+                    </div>
+                    <div class="milestone">
+                        <span class="milestone-name">21st Birthday:</span>
+                        <span class="milestone-date" id="milestone-21-years">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-about">
+                <h3>About OnlineToolsHub</h3>
+                <p>We provide free, simple online tools to help with your daily calculations and conversions. No registration required, just instant results.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Popular Calculators</h3>
+                <ul>
+                    <li><a href="age-calculator.html">Age Calculator</a></li>
+                    <li><a href="date-calculator.html">Date Calculator</a></li>
+                    <li><a href="time-calculator.html">Time Calculator</a></li>
+                    <li><a href="birthday-calculator.html">Birthday Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <a href="mailto:sidbatala@gmail.com" class="contact-email">
+                    <i class="fas fa-envelope"></i> sidbatala@gmail.com
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> OnlineToolsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Age Calculator functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const birthDateInput = document.getElementById('birth-date');
+            const asOfDateInput = document.getElementById('as-of-date');
+            const calculateBtn = document.getElementById('calculate-btn');
+            const resultsSection = document.getElementById('results-section');
+            
+            // Set default dates (today and 30 years ago)
+            const today = new Date();
+            const defaultBirthDate = new Date();
+            defaultBirthDate.setFullYear(today.getFullYear() - 30);
+            
+            // Format dates for input fields (YYYY-MM-DD)
+            function formatDateForInput(date) {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+            
+            birthDateInput.value = formatDateForInput(defaultBirthDate);
+            asOfDateInput.value = formatDateForInput(today);
+            
+            // Calculate age
+            calculateBtn.addEventListener('click', function() {
+                const birthDate = new Date(birthDateInput.value);
+                let asOfDate = asOfDateInput.value ? new Date(asOfDateInput.value) : new Date();
+                
+                if (isNaN(birthDate.getTime())) {
+                    alert('Please enter a valid birth date');
+                    return;
+                }
+                
+                if (isNaN(asOfDate.getTime())) {
+                    alert('Please enter a valid "as of" date');
+                    return;
+                }
+                
+                // Ensure asOfDate is after birthDate
+                if (asOfDate < birthDate) {
+                    alert('"As of" date must be after birth date');
+                    return;
+                }
+                
+                // Calculate age
+                let years = asOfDate.getFullYear() - birthDate.getFullYear();
+                let months = asOfDate.getMonth() - birthDate.getMonth();
+                let days = asOfDate.getDate() - birthDate.getDate();
+                
+                // Adjust for negative months or days
+                if (days < 0) {
+                    months--;
+                    // Get last day of previous month
+                    const lastDay = new Date(
+                        asOfDate.getFullYear(),
+                        asOfDate.getMonth(),
+                        0
+                    ).getDate();
+                    days += lastDay;
+                }
+                
+                if (months < 0) {
+                    years--;
+                    months += 12;
+                }
+                
+                // Calculate total days
+                const timeDiff = asOfDate - birthDate;
+                const totalDays = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+                
+                // Calculate milestones
+                const nextBirthday = new Date(birthDate);
+                nextBirthday.setFullYear(asOfDate.getFullYear());
+                if (nextBirthday < asOfDate) {
+                    nextBirthday.setFullYear(asOfDate.getFullYear() + 1);
+                }
+                
+                const halfBirthday = new Date(birthDate);
+                halfBirthday.setMonth(birthDate.getMonth() + 6);
+                if (halfBirthday < asOfDate) {
+                    halfBirthday.setFullYear(asOfDate.getFullYear() + 1);
+                }
+                
+                const days10000 = new Date(birthDate);
+                days10000.setDate(birthDate.getDate() + 10000);
+                
+                const birthday18 = new Date(birthDate);
+                birthday18.setFullYear(birthDate.getFullYear() + 18);
+                
+                const birthday21 = new Date(birthDate);
+                birthday21.setFullYear(birthDate.getFullYear() + 21);
+                
+                // Update results
+                document.getElementById('result-birth-date').textContent = formatDate(birthDate);
+                document.getElementById('result-as-of-date').textContent = formatDate(asOfDate);
+                document.getElementById('result-exact-age').textContent = 
+                    `${years} years, ${months} months, ${days} days`;
+                document.getElementById('result-years').textContent = years;
+                document.getElementById('result-months').textContent = (years * 12) + months;
+                document.getElementById('result-days').textContent = totalDays;
+                
+                // Update milestones
+                document.getElementById('milestone-next-birthday').textContent = formatDate(nextBirthday);
+                document.getElementById('milestone-half-birthday').textContent = formatDate(halfBirthday);
+                document.getElementById('milestone-10000-days').textContent = formatDate(days10000);
+                document.getElementById('milestone-18-years').textContent = formatDate(birthday18);
+                document.getElementById('milestone-21-years').textContent = formatDate(birthday21);
+                
+                // Show results
+                resultsSection.style.display = 'block';
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+            
+            // Format date for display (Month Day, Year)
+            function formatDate(date) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return date.toLocaleDateString('en-US', options);
+            }
+            
+            // Calculate on Enter key press
+            birthDateInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateBtn.click();
+                }
+            });
+            
+            asOfDateInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

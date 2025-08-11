@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAT Calculator | OnlineToolsHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --accent: #22C55E;
+            --text: #111827;
+            --text-light: #6B7280;
+            --bg: #F9FAFB;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header.sticky {
+            position: fixed;
+            width: 100%;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .text-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .text-logo:hover h1 {
+            color: var(--primary-dark);
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        .back-btn {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-dark);
+            transform: translateX(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(1px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: black;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .subheading {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            padding: 60px 0;
+        }
+
+        .calculator-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .calculator-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .calculator-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus, 
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .results {
+            background-color: #f8fafc;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .result-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .highlight {
+            background-color: #eff6ff;
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-top: 20px;
+        }
+
+        .highlight .result-value {
+            font-size: 1.2rem;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: var(--card-bg);
+            padding: 60px 0 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .footer-about p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .contact-email:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .subheading {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .calculator-container {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 300px;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .footer .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-about, .footer-links, .footer-contact {
+                text-align: center;
+            }
+            
+            .contact-email {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header sticky">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" class="text-logo">
+                    <h1>OnlineToolsHub</h1>
+                    <p class="tagline">Smart & Simple Solutions</p>
+                </a>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-image">
+            <img src="assets/vat-calculator-hero.jpg" alt="VAT Calculator Background">
+        </div>
+        <div class="hero-content">
+            <h2>VAT Calculator</h2>
+            <p class="subheading">Calculate value-added tax amounts quickly and easily. Works for any VAT rate with options to add or remove VAT from prices.</p>
+        </div>
+    </section>
+
+    <section class="calculator-section">
+        <div class="container">
+            <h2>Calculate VAT</h2>
+            <div class="calculator-container">
+                <div class="calculator-grid">
+                    <div class="calculator-form">
+                        <div class="input-group">
+                            <label for="vat-rate">VAT Rate (%)</label>
+                            <input type="number" id="vat-rate" value="13" min="0" max="100" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="calculation-type">Calculation Type</label>
+                            <select id="calculation-type">
+                                <option value="add">Add VAT to net amount</option>
+                                <option value="remove">Remove VAT from gross amount</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="amount" id="amount-label">Net Amount (before VAT)</label>
+                            <input type="number" id="amount" placeholder="Enter amount" min="0" step="0.01">
+                        </div>
+                        <button id="calculate-btn" class="btn-primary">
+                            <i class="fas fa-calculator"></i> Calculate
+                        </button>
+                    </div>
+                    <div class="calculator-info">
+                        <h3>About VAT</h3>
+                        <p>Value Added Tax (VAT) is a consumption tax placed on a product whenever value is added at each stage of the supply chain, from production to the point of sale.</p>
+                        <div class="highlight">
+                            <p><strong>Common VAT Rates:</strong></p>
+                            <ul style="list-style-type: none; margin-top: 10px;">
+                                <li>Standard UK rate: 20%</li>
+                                <li>Standard EU rates: 19-27%</li>
+                                <li>Standard US (sales tax): 0-11%</li>
+                                <li>GCC countries: 5-15%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results" id="results" style="display: none;">
+                    <h3>Calculation Results</h3>
+                    <div class="result-item">
+                        <span class="result-label">VAT Rate:</span>
+                        <span class="result-value" id="result-rate">13%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" id="result-net-label">Net Amount:</span>
+                        <span class="result-value" id="result-net">Rs 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">VAT Amount:</span>
+                        <span class="result-value" id="result-vat">Rs 0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" id="result-gross-label">Gross Amount:</span>
+                        <span class="result-value" id="result-gross">Rs 0.00</span>
+                    </div>
+                    <div class="highlight">
+                        <div class="result-item">
+                            <span class="result-label" id="result-total-label">Total Amount:</span>
+                            <span class="result-value" id="result-total">Rs 0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-about">
+                <h3>About OnlineToolsHub</h3>
+                <p>We provide free, simple online tools to help with your daily calculations and conversions. No registration required, just instant results.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Popular Calculators</h3>
+                <ul>
+                    <li><a href="emi-calculator.html">EMI Calculator</a></li>
+                    <li><a href="vat-calculator.html">VAT Calculator</a></li>
+                    <li><a href="sip-calculator.html">SIP Calculator</a></li>
+                    <li><a href="profit-calculator.html">Profit Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <a href="mailto:sidbatala@gmail.com" class="contact-email">
+                    <i class="fas fa-envelope"></i> sidbatala@gmail.com
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> OnlineToolsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // VAT Calculator functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const vatRateInput = document.getElementById('vat-rate');
+            const calculationType = document.getElementById('calculation-type');
+            const amountInput = document.getElementById('amount');
+            const calculateBtn = document.getElementById('calculate-btn');
+            const resultsDiv = document.getElementById('results');
+            const amountLabel = document.getElementById('amount-label');
+            
+            // Update labels based on calculation type
+            calculationType.addEventListener('change', function() {
+                if (this.value === 'add') {
+                    amountLabel.textContent = 'Net Amount (before VAT)';
+                } else {
+                    amountLabel.textContent = 'Gross Amount (including VAT)';
+                }
+            });
+            
+            // Calculate VAT
+            calculateBtn.addEventListener('click', function() {
+                const vatRate = parseFloat(vatRateInput.value) || 0;
+                const amount = parseFloat(amountInput.value) || 0;
+                const type = calculationType.value;
+                
+                if (amount <= 0) {
+                    alert('Please enter a valid amount greater than 0');
+                    return;
+                }
+                
+                let netAmount, vatAmount, grossAmount;
+                
+                if (type === 'add') {
+                    // Add VAT to net amount
+                    netAmount = amount;
+                    vatAmount = (netAmount * vatRate) / 100;
+                    grossAmount = netAmount + vatAmount;
+                } else {
+                    // Remove VAT from gross amount
+                    grossAmount = amount;
+                    netAmount = grossAmount / (1 + (vatRate / 100));
+                    vatAmount = grossAmount - netAmount;
+                }
+                
+                // Update results
+                document.getElementById('result-rate').textContent = vatRate + '%';
+                document.getElementById('result-net').textContent = formatCurrency(netAmount);
+                document.getElementById('result-vat').textContent = formatCurrency(vatAmount);
+                document.getElementById('result-gross').textContent = formatCurrency(grossAmount);
+                
+                if (type === 'add') {
+                    document.getElementById('result-net-label').textContent = 'Net Amount:';
+                    document.getElementById('result-gross-label').textContent = 'Gross Amount:';
+                    document.getElementById('result-total-label').textContent = 'Total Amount:';
+                    document.getElementById('result-total').textContent = formatCurrency(grossAmount);
+                } else {
+                    document.getElementById('result-net-label').textContent = 'Net Amount:';
+                    document.getElementById('result-gross-label').textContent = 'Gross Amount:';
+                    document.getElementById('result-total-label').textContent = 'Original Amount:';
+                    document.getElementById('result-total').textContent = formatCurrency(grossAmount);
+                }
+                
+                // Show results
+                resultsDiv.style.display = 'block';
+                
+                // Scroll to results
+                resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+            
+            // Format currency with Rs symbol
+            function formatCurrency(amount) {
+                return 'Rs ' + amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+            }
+            
+            // Calculate on Enter key press
+            amountInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

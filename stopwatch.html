@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch & Timer | OnlineToolsHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --accent: #22C55E;
+            --danger: #EF4444;
+            --danger-dark: #DC2626;
+            --text: #111827;
+            --text-light: #6B7280;
+            --bg: #F9FAFB;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .wide-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header.sticky {
+            position: fixed;
+            width: 100%;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .text-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .text-logo:hover h1 {
+            color: var(--primary-dark);
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        .back-btn {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-dark);
+            transform: translateX(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(1px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: black;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .subheading {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Timer/Stopwatch Section */
+        .time-section {
+            padding: 60px 0;
+        }
+
+        .time-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .time-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .time-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Display */
+        .time-display {
+            font-size: 4rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .time-display {
+                font-size: 3rem;
+            }
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            min-width: 120px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #16A34A;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: #EFF6FF;
+            transform: translateY(-2px);
+        }
+
+        /* Timer Input */
+        .timer-input {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .input-group input {
+            width: 80px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Laps/History */
+        .history-section {
+            margin-top: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .history-section h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .history-list {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-number {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .history-time {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: var(--card-bg);
+            padding: 60px 0 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .footer-about p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .contact-email:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .subheading {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .time-container {
+                padding: 25px;
+            }
+
+            .timer-input {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 300px;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .time-display {
+                font-size: 2.5rem;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+            }
+            
+            .footer .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-about, .footer-links, .footer-contact {
+                text-align: center;
+            }
+            
+            .contact-email {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header sticky">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" class="text-logo">
+                    <h1>OnlineToolsHub</h1>
+                    <p class="tagline">Smart & Simple Solutions</p>
+                </a>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-image">
+            <img src="assets/stopwatch-hero.jpg" alt="Stopwatch & Timer Background">
+        </div>
+        <div class="hero-content">
+            <h2>Stopwatch & Timer</h2>
+            <p class="subheading">Track time with precision for your workouts, cooking, or productivity sessions.</p>
+        </div>
+    </section>
+
+    <section class="time-section">
+        <div class="wide-container">
+            <div class="tabs">
+                <div class="tab active" id="stopwatch-tab">Stopwatch</div>
+                <div class="tab" id="timer-tab">Timer</div>
+            </div>
+
+            <!-- Stopwatch Section -->
+            <div id="stopwatch-section">
+                <div class="time-container">
+                    <div class="time-display" id="stopwatch-display">00:00:00.00</div>
+                    <div class="controls">
+                        <button id="start-stopwatch" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button id="lap-stopwatch" class="btn btn-outline" disabled>
+                            <i class="fas fa-flag"></i> Lap
+                        </button>
+                        <button id="reset-stopwatch" class="btn btn-danger">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                    <div class="history-section">
+                        <h3>Laps</h3>
+                        <div class="history-list" id="stopwatch-laps">
+                            <!-- Laps will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timer Section -->
+            <div id="timer-section" style="display: none;">
+                <div class="time-container">
+                    <div class="time-display" id="timer-display">00:00:00</div>
+                    <div class="timer-input">
+                        <div class="input-group">
+                            <label for="hours">Hours</label>
+                            <input type="number" id="hours" min="0" max="23" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="minutes">Minutes</label>
+                            <input type="number" id="minutes" min="0" max="59" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="seconds">Seconds</label>
+                            <input type="number" id="seconds" min="0" max="59" value="10">
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button id="start-timer" class="btn btn-accent">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button id="pause-timer" class="btn btn-outline" style="display: none;">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button id="reset-timer" class="btn btn-danger">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                    <div class="history-section">
+                        <h3>History</h3>
+                        <div class="history-list" id="timer-history">
+                            <!-- Timer history will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-about">
+                <h3>About OnlineToolsHub</h3>
+                <p>We provide free, simple online tools to help with your daily calculations and conversions. No registration required, just instant results.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Popular Tools</h3>
+                <ul>
+                    <li><a href="sip-calculator.html">SIP Calculator</a></li>
+                    <li><a href="unit-converter.html">Unit Converter</a></li>
+                    <li><a href="stopwatch-timer.html">Stopwatch & Timer</a></li>
+                    <li><a href="vat-calculator.html">VAT Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <a href="mailto:sidbatala@gmail.com" class="contact-email">
+                    <i class="fas fa-envelope"></i> sidbatala@gmail.com
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> OnlineToolsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Tab switching
+        const stopwatchTab = document.getElementById('stopwatch-tab');
+        const timerTab = document.getElementById('timer-tab');
+        const stopwatchSection = document.getElementById('stopwatch-section');
+        const timerSection = document.getElementById('timer-section');
+
+        stopwatchTab.addEventListener('click', () => {
+            stopwatchTab.classList.add('active');
+            timerTab.classList.remove('active');
+            stopwatchSection.style.display = 'block';
+            timerSection.style.display = 'none';
+        });
+
+        timerTab.addEventListener('click', () => {
+            timerTab.classList.add('active');
+            stopwatchTab.classList.remove('active');
+            timerSection.style.display = 'block';
+            stopwatchSection.style.display = 'none';
+        });
+
+        // Stopwatch functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Stopwatch variables
+            let stopwatchInterval;
+            let stopwatchRunning = false;
+            let stopwatchStartTime;
+            let stopwatchElapsed = 0;
+            let lapCount = 0;
+
+            // Timer variables
+            let timerInterval;
+            let timerRunning = false;
+            let timerEndTime;
+            let timerPausedTime;
+
+            // DOM elements
+            const stopwatchDisplay = document.getElementById('stopwatch-display');
+            const startStopwatchBtn = document.getElementById('start-stopwatch');
+            const lapStopwatchBtn = document.getElementById('lap-stopwatch');
+            const resetStopwatchBtn = document.getElementById('reset-stopwatch');
+            const stopwatchLaps = document.getElementById('stopwatch-laps');
+
+            const timerDisplay = document.getElementById('timer-display');
+            const hoursInput = document.getElementById('hours');
+            const minutesInput = document.getElementById('minutes');
+            const secondsInput = document.getElementById('seconds');
+            const startTimerBtn = document.getElementById('start-timer');
+            const pauseTimerBtn = document.getElementById('pause-timer');
+            const resetTimerBtn = document.getElementById('reset-timer');
+            const timerHistory = document.getElementById('timer-history');
+
+            // Format time for display
+            function formatTime(ms, showMilliseconds = true) {
+                let totalSeconds = Math.floor(ms / 1000);
+                const hours = Math.floor(totalSeconds / 3600);
+                totalSeconds %= 3600;
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                const milliseconds = Math.floor((ms % 1000) / 10);
+
+                if (showMilliseconds) {
+                    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}.${milliseconds.toString().padStart(2, '0')}`;
+                } else {
+                    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }
+
+            // Format time for timer display
+            function formatTimerTime(ms) {
+                let totalSeconds = Math.ceil(ms / 1000);
+                const hours = Math.floor(totalSeconds / 3600);
+                totalSeconds %= 3600;
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+
+                return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+
+            // Update stopwatch display
+            function updateStopwatch() {
+                const currentTime = Date.now();
+                const elapsed = stopwatchElapsed + (currentTime - stopwatchStartTime);
+                stopwatchDisplay.textContent = formatTime(elapsed);
+            }
+
+            // Start/stop stopwatch
+            startStopwatchBtn.addEventListener('click', function() {
+                if (!stopwatchRunning) {
+                    // Start the stopwatch
+                    stopwatchRunning = true;
+                    stopwatchStartTime = Date.now();
+                    stopwatchInterval = setInterval(updateStopwatch, 10);
+                    startStopwatchBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                    startStopwatchBtn.classList.remove('btn-primary');
+                    startStopwatchBtn.classList.add('btn-outline');
+                    lapStopwatchBtn.disabled = false;
+                } else {
+                    // Pause the stopwatch
+                    stopwatchRunning = false;
+                    clearInterval(stopwatchInterval);
+                    stopwatchElapsed += Date.now() - stopwatchStartTime;
+                    startStopwatchBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+                    startStopwatchBtn.classList.remove('btn-outline');
+                    startStopwatchBtn.classList.add('btn-primary');
+                }
+            });
+
+            // Lap button
+            lapStopwatchBtn.addEventListener('click', function() {
+                if (stopwatchRunning) {
+                    lapCount++;
+                    const currentTime = Date.now();
+                    const elapsed = stopwatchElapsed + (currentTime - stopwatchStartTime);
+                    
+                    const lapItem = document.createElement('div');
+                    lapItem.className = 'history-item';
+                    lapItem.innerHTML = `
+                        <span class="history-number">Lap ${lapCount}</span>
+                        <span class="history-time">${formatTime(elapsed)}</span>
+                    `;
+                    
+                    stopwatchLaps.insertBefore(lapItem, stopwatchLaps.firstChild);
+                }
+            });
+
+            // Reset stopwatch
+            resetStopwatchBtn.addEventListener('click', function() {
+                stopwatchRunning = false;
+                clearInterval(stopwatchInterval);
+                stopwatchElapsed = 0;
+                stopwatchDisplay.textContent = '00:00:00.00';
+                startStopwatchBtn.innerHTML = '<i class="fas fa-play"></i> Start';
+                startStopwatchBtn.classList.remove('btn-outline');
+                startStopwatchBtn.classList.add('btn-primary');
+                lapStopwatchBtn.disabled = true;
+                stopwatchLaps.innerHTML = '';
+                lapCount = 0;
+            });
+
+            // Timer functions
+            function updateTimer() {
+                const remaining = timerEndTime - Date.now();
+                
+                if (remaining <= 0) {
+                    // Timer finished
+                    clearInterval(timerInterval);
+                    timerRunning = false;
+                    timerDisplay.textContent = '00:00:00';
+                    startTimerBtn.style.display = 'inline-block';
+                    pauseTimerBtn.style.display = 'none';
+                    
+                    // Add to history
+                    const timerItem = document.createElement('div');
+                    timerItem.className = 'history-item';
+                    timerItem.innerHTML = `
+                        <span class="history-number">${new Date().toLocaleTimeString()}</span>
+                        <span class="history-time">Timer completed</span>
+                    `;
+                    
+                    timerHistory.insertBefore(timerItem, timerHistory.firstChild);
+                    
+                    // Play sound
+                    playTimerSound();
+                    return;
+                }
+                
+                timerDisplay.textContent = formatTimerTime(remaining);
+            }
+
+            function playTimerSound() {
+                const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3');
+                audio.play();
+            }
+
+            function getTimerDuration() {
+                const hours = parseInt(hoursInput.value) || 0;
+                const minutes = parseInt(minutesInput.value) || 0;
+                const seconds = parseInt(secondsInput.value) || 0;
+                
+                return (hours * 3600 + minutes * 60 + seconds) * 1000;
+            }
+
+            // Start timer
+            startTimerBtn.addEventListener('click', function() {
+                if (!timerRunning) {
+                    const duration = getTimerDuration();
+                    
+                    if (duration <= 0) {
+                        alert('Please set a valid time');
+                        return;
+                    }
+                    
+                    timerRunning = true;
+                    timerEndTime = Date.now() + duration;
+                    timerInterval = setInterval(updateTimer, 100);
+                    
+                    startTimerBtn.style.display = 'none';
+                    pauseTimerBtn.style.display = 'inline-block';
+                    
+                    // Disable inputs while timer is running
+                    hoursInput.disabled = true;
+                    minutesInput.disabled = true;
+                    secondsInput.disabled = true;
+                }
+            });
+
+            // Pause timer
+            pauseTimerBtn.addEventListener('click', function() {
+                if (timerRunning) {
+                    clearInterval(timerInterval);
+                    timerRunning = false;
+                    timerPausedTime = Date.now();
+                    
+                    pauseTimerBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+                } else {
+                    // Resume timer
+                    const remaining = timerEndTime - timerPausedTime;
+                    timerEndTime = Date.now() + remaining;
+                    timerInterval = setInterval(updateTimer, 100);
+                    timerRunning = true;
+                    
+                    pauseTimerBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                }
+            });
+
+            // Reset timer
+            resetTimerBtn.addEventListener('click', function() {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                timerDisplay.textContent = formatTimerTime(getTimerDuration());
+                
+                startTimerBtn.style.display = 'inline-block';
+                pauseTimerBtn.style.display = 'none';
+                pauseTimerBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                
+                // Enable inputs
+                hoursInput.disabled = false;
+                minutesInput.disabled = false;
+                secondsInput.disabled = false;
+            });
+
+            // Initialize timer display
+            timerDisplay.textContent = formatTimerTime(getTimerDuration());
+
+            // Update timer display when inputs change
+            hoursInput.addEventListener('input', function() {
+                if (!timerRunning) {
+                    timerDisplay.textContent = formatTimerTime(getTimerDuration());
+                }
+            });
+
+            minutesInput.addEventListener('input', function() {
+                if (!timerRunning) {
+                    timerDisplay.textContent = formatTimerTime(getTimerDuration());
+                }
+            });
+
+            secondsInput.addEventListener('input', function() {
+                if (!timerRunning) {
+                    timerDisplay.textContent = formatTimerTime(getTimerDuration());
+                }
+            });
+
+            // Validate inputs
+            hoursInput.addEventListener('change', function() {
+                if (this.value < 0) this.value = 0;
+                if (this.value > 23) this.value = 23;
+            });
+
+            minutesInput.addEventListener('change', function() {
+                if (this.value < 0) this.value = 0;
+                if (this.value > 59) this.value = 59;
+            });
+
+            secondsInput.addEventListener('change', function() {
+                if (this.value < 0) this.value = 0;
+                if (this.value > 59) this.value = 59;
+            });
+        });
+    </script>
+</body>
+</html>

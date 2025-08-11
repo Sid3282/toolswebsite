@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracker | OnlineToolsHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --accent: #22C55E;
+            --danger: #EF4444;
+            --danger-dark: #DC2626;
+            --warning: #F59E0B;
+            --warning-dark: #D97706;
+            --text: #111827;
+            --text-light: #6B7280;
+            --bg: #F9FAFB;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .wide-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header.sticky {
+            position: fixed;
+            width: 100%;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .text-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .text-logo:hover h1 {
+            color: var(--primary-dark);
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        .back-btn {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-dark);
+            transform: translateX(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(1px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: black;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .subheading {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Time Tracker Section */
+        .tracker-section {
+            padding: 60px 0;
+        }
+
+        .tracker-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .tracker-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .tracker-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Task Input */
+        .task-input {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 576px) {
+            .task-input {
+                flex-direction: column;
+            }
+        }
+
+        .input-group {
+            flex: 1;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            min-width: 120px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #16A34A;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: var(--warning-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: #EFF6FF;
+            transform: translateY(-2px);
+        }
+
+        /* Active Task Display */
+        .active-task {
+            background-color: #EFF6FF;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        .active-task h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .time-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        /* Tasks Table */
+        .tasks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        .tasks-table th {
+            text-align: left;
+            padding: 12px 15px;
+            background-color: #EFF6FF;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .tasks-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .tasks-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .task-name {
+            font-weight: 500;
+        }
+
+        .task-time {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .task-actions {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary);
+            margin-left: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            color: var(--primary-dark);
+        }
+
+        .action-btn.delete {
+            color: var(--danger);
+        }
+
+        .action-btn.delete:hover {
+            color: var(--danger-dark);
+        }
+
+        /* Summary */
+        .summary {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #EFF6FF;
+            border-radius: var(--radius);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .summary-item {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .summary-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: var(--card-bg);
+            padding: 60px 0 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .footer-about p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .contact-email:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .subheading {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .tracker-container {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 300px;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .time-display {
+                font-size: 2rem;
+            }
+            
+            .footer .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-about, .footer-links, .footer-contact {
+                text-align: center;
+            }
+            
+            .contact-email {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header sticky">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" class="text-logo">
+                    <h1>OnlineToolsHub</h1>
+                    <p class="tagline">Smart & Simple Solutions</p>
+                </a>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-image">
+            <img src="assets/time-tracker-hero.jpg" alt="Time Tracker Background">
+        </div>
+        <div class="hero-content">
+            <h2>Time Tracker</h2>
+            <p class="subheading">Track your work hours, projects, and tasks to improve productivity and time management.</p>
+        </div>
+    </section>
+
+    <section class="tracker-section">
+        <div class="wide-container">
+            <h2>Track Your Time</h2>
+            <div class="tracker-container">
+                <div class="task-input">
+                    <div class="input-group">
+                        <label for="task-name">Task/Project Name</label>
+                        <input type="text" id="task-name" placeholder="Enter task or project name">
+                    </div>
+                    <div class="input-group">
+                        <label for="task-category">Category</label>
+                        <select id="task-category">
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="study">Study</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="start-task" class="btn btn-accent">
+                        <i class="fas fa-play"></i> Start Task
+                    </button>
+                    <button id="stop-task" class="btn btn-danger" disabled>
+                        <i class="fas fa-stop"></i> Stop Task
+                    </button>
+                    <button id="reset-all" class="btn btn-outline">
+                        <i class="fas fa-trash-alt"></i> Reset All
+                    </button>
+                </div>
+
+                <div class="active-task" id="active-task">
+                    <h3>Currently Tracking</h3>
+                    <div id="active-task-name">Task Name</div>
+                    <div class="time-display" id="active-task-time">00:00:00</div>
+                    <button id="complete-task" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Complete Task
+                    </button>
+                </div>
+
+                <table class="tasks-table">
+                    <thead>
+                        <tr>
+                            <th>Task/Project</th>
+                            <th>Category</th>
+                            <th>Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasks-list">
+                        <!-- Tasks will be added here -->
+                    </tbody>
+                </table>
+
+                <div class="summary">
+                    <div class="summary-item">
+                        <div class="summary-label">Total Tasks</div>
+                        <div class="summary-value" id="total-tasks">0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Total Time</div>
+                        <div class="summary-value" id="total-time">00:00:00</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Today's Time</div>
+                        <div class="summary-value" id="today-time">00:00:00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-about">
+                <h3>About OnlineToolsHub</h3>
+                <p>We provide free, simple online tools to help with your daily calculations and conversions. No registration required, just instant results.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Popular Tools</h3>
+                <ul>
+                    <li><a href="sip-calculator.html">SIP Calculator</a></li>
+                    <li><a href="unit-converter.html">Unit Converter</a></li>
+                    <li><a href="stopwatch-timer.html">Stopwatch & Timer</a></li>
+                    <li><a href="time-tracker.html">Time Tracker</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <a href="mailto:sidbatala@gmail.com" class="contact-email">
+                    <i class="fas fa-envelope"></i> sidbatala@gmail.com
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> OnlineToolsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Time Tracker functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const taskNameInput = document.getElementById('task-name');
+            const taskCategorySelect = document.getElementById('task-category');
+            const startTaskBtn = document.getElementById('start-task');
+            const stopTaskBtn = document.getElementById('stop-task');
+            const resetAllBtn = document.getElementById('reset-all');
+            const completeTaskBtn = document.getElementById('complete-task');
+            const activeTaskDiv = document.getElementById('active-task');
+            const activeTaskName = document.getElementById('active-task-name');
+            const activeTaskTime = document.getElementById('active-task-time');
+            const tasksList = document.getElementById('tasks-list');
+            const totalTasksSpan = document.getElementById('total-tasks');
+            const totalTimeSpan = document.getElementById('total-time');
+            const todayTimeSpan = document.getElementById('today-time');
+
+            // Variables
+            let timerInterval;
+            let activeTask = null;
+            let tasks = JSON.parse(localStorage.getItem('timeTrackerTasks')) || [];
+            let todayTotalSeconds = 0;
+
+            // Initialize
+            updateTasksList();
+            updateSummary();
+            calculateTodayTime();
+
+            // Format time (seconds to HH:MM:SS)
+            function formatTime(seconds) {
+                const hours = Math.floor(seconds / 3600);
+                const minutes = Math.floor((seconds % 3600) / 60);
+                const secs = seconds % 60;
+                
+                return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+
+            // Start a new task
+            startTaskBtn.addEventListener('click', function() {
+                const taskName = taskNameInput.value.trim();
+                const category = taskCategorySelect.value;
+                
+                if (!taskName) {
+                    alert('Please enter a task name');
+                    return;
+                }
+                
+                // Stop any active task first
+                if (activeTask) {
+                    stopActiveTask();
+                }
+                
+                // Create new task
+                activeTask = {
+                    name: taskName,
+                    category: category,
+                    startTime: new Date(),
+                    elapsedSeconds: 0,
+                    isActive: true
+                };
+                
+                // Update UI
+                activeTaskName.textContent = activeTask.name;
+                activeTaskTime.textContent = '00:00:00';
+                activeTaskDiv.style.display = 'block';
+                startTaskBtn.disabled = true;
+                stopTaskBtn.disabled = false;
+                taskNameInput.disabled = true;
+                taskCategorySelect.disabled = true;
+                
+                // Start timer
+                timerInterval = setInterval(function() {
+                    activeTask.elapsedSeconds++;
+                    activeTaskTime.textContent = formatTime(activeTask.elapsedSeconds);
+                }, 1000);
+                
+                // Scroll to active task
+                activeTaskDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            // Stop the active task
+            stopTaskBtn.addEventListener('click', stopActiveTask);
+
+            // Complete the active task (stop and save)
+            completeTaskBtn.addEventListener('click', function() {
+                if (activeTask) {
+                    stopActiveTask(true);
+                }
+            });
+
+            function stopActiveTask(saveTask = false) {
+                if (!activeTask) return;
+                
+                // Stop timer
+                clearInterval(timerInterval);
+                
+                // Update UI
+                activeTaskDiv.style.display = 'none';
+                startTaskBtn.disabled = false;
+                stopTaskBtn.disabled = true;
+                taskNameInput.disabled = false;
+                taskCategorySelect.disabled = false;
+                
+                if (saveTask) {
+                    // Add to tasks list
+                    const endTime = new Date();
+                    const task = {
+                        name: activeTask.name,
+                        category: activeTask.category,
+                        startTime: activeTask.startTime,
+                        endTime: endTime,
+                        duration: activeTask.elapsedSeconds,
+                        date: new Date().toISOString().split('T')[0]
+                    };
+                    
+                    tasks.push(task);
+                    saveTasks();
+                    updateTasksList();
+                    updateSummary();
+                    calculateTodayTime();
+                    
+                    // Reset input
+                    taskNameInput.value = '';
+                }
+                
+                activeTask = null;
+            }
+
+            // Reset all tasks
+            resetAllBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to delete all tasks?')) {
+                    tasks = [];
+                    saveTasks();
+                    updateTasksList();
+                    updateSummary();
+                    todayTotalSeconds = 0;
+                    todayTimeSpan.textContent = '00:00:00';
+                }
+            });
+
+            // Update tasks list in UI
+            function updateTasksList() {
+                tasksList.innerHTML = '';
+                
+                if (tasks.length === 0) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = '<td colspan="4" style="text-align: center; color: var(--text-light);">No tasks recorded yet</td>';
+                    tasksList.appendChild(row);
+                    return;
+                }
+                
+                // Sort by date (newest first)
+                const sortedTasks = [...tasks].sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                sortedTasks.forEach((task, index) => {
+                    const row = document.createElement('tr');
+                    
+                    // Format date
+                    const taskDate = new Date(task.date);
+                    const dateStr = taskDate.toLocaleDateString();
+                    
+                    // Category badge
+                    let categoryClass = '';
+                    let categoryText = '';
+                    switch(task.category) {
+                        case 'work':
+                            categoryClass = 'work';
+                            categoryText = 'Work';
+                            break;
+                        case 'personal':
+                            categoryClass = 'personal';
+                            categoryText = 'Personal';
+                            break;
+                        case 'study':
+                            categoryClass = 'study';
+                            categoryText = 'Study';
+                            break;
+                        default:
+                            categoryClass = 'other';
+                            categoryText = 'Other';
+                    }
+                    
+                    row.innerHTML = `
+                        <td class="task-name">${task.name}</td>
+                        <td><span class="category-badge ${categoryClass}">${categoryText}</span></td>
+                        <td class="task-time">${formatTime(task.duration)}</td>
+                        <td class="task-actions">
+                            <span>${dateStr}</span>
+                            <button class="action-btn delete" data-index="${index}">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    `;
+                    
+                    tasksList.appendChild(row);
+                });
+                
+                // Add event listeners to delete buttons
+                document.querySelectorAll('.action-btn.delete').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        deleteTask(index);
+                    });
+                });
+            }
+
+            // Delete a task
+            function deleteTask(index) {
+                if (confirm('Are you sure you want to delete this task?')) {
+                    tasks.splice(index, 1);
+                    saveTasks();
+                    updateTasksList();
+                    updateSummary();
+                    calculateTodayTime();
+                }
+            }
+
+            // Save tasks to localStorage
+            function saveTasks() {
+                localStorage.setItem('timeTrackerTasks', JSON.stringify(tasks));
+            }
+
+            // Update summary
+            function updateSummary() {
+                totalTasksSpan.textContent = tasks.length;
+                
+                const totalSeconds = tasks.reduce((sum, task) => sum + task.duration, 0);
+                totalTimeSpan.textContent = formatTime(totalSeconds);
+            }
+
+            // Calculate today's total time
+            function calculateTodayTime() {
+                const today = new Date().toISOString().split('T')[0];
+                todayTotalSeconds = tasks
+                    .filter(task => task.date === today)
+                    .reduce((sum, task) => sum + task.duration, 0);
+                
+                todayTimeSpan.textContent = formatTime(todayTotalSeconds);
+            }
+
+            // Add category badge styles
+            const style = document.createElement('style');
+            style.textContent = `
+                .category-badge {
+                    display: inline-block;
+                    padding: 4px 8px;
+                    border-radius: 12px;
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                }
+                .category-badge.work {
+                    background-color: #DBEAFE;
+                    color: #1E40AF;
+                }
+                .category-badge.personal {
+                    background-color: #D1FAE5;
+                    color: #065F46;
+                }
+                .category-badge.study {
+                    background-color: #FEE2E2;
+                    color: #991B1B;
+                }
+                .category-badge.other {
+                    background-color: #E5E7EB;
+                    color: #4B5563;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

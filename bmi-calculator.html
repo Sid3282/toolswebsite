@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator | OnlineToolsHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --accent: #22C55E;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --text: #111827;
+            --text-light: #6B7280;
+            --bg: #F9FAFB;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header.sticky {
+            position: fixed;
+            width: 100%;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .text-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .text-logo:hover h1 {
+            color: var(--primary-dark);
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        .back-btn {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-dark);
+            transform: translateX(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(1px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: black;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .subheading {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            padding: 60px 0;
+        }
+
+        .calculator-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .calculator-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .calculator-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus, 
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        .units-toggle {
+            display: flex;
+            background-color: #f3f4f6;
+            border-radius: var(--radius);
+            padding: 5px;
+            margin-bottom: 20px;
+        }
+
+        .units-toggle button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: calc(var(--radius) - 2px);
+            transition: var(--transition);
+        }
+
+        .units-toggle button.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .results {
+            background-color: #f8fafc;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .bmi-value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .bmi-category {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: var(--radius);
+        }
+
+        .underweight {
+            color: var(--warning);
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
+        .normal {
+            color: var(--accent);
+            background-color: rgba(34, 197, 94, 0.1);
+        }
+
+        .overweight {
+            color: var(--warning);
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
+        .obese {
+            color: var(--danger);
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+
+        .bmi-scale {
+            display: flex;
+            width: 100%;
+            height: 30px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .scale-segment {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .scale-underweight {
+            background-color: var(--warning);
+            width: 12.5%;
+        }
+
+        .scale-normal {
+            background-color: var(--accent);
+            width: 50%;
+        }
+
+        .scale-overweight {
+            background-color: var(--warning);
+            width: 25%;
+        }
+
+        .scale-obese {
+            background-color: var(--danger);
+            width: 12.5%;
+        }
+
+        .bmi-info {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: var(--card-bg);
+            padding: 60px 0 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .footer-about p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .contact-email:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .subheading {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .calculator-container {
+                padding: 25px;
+            }
+
+            .bmi-value {
+                font-size: 2.5rem;
+            }
+
+            .bmi-category {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 300px;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .footer .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-about, .footer-links, .footer-contact {
+                text-align: center;
+            }
+            
+            .contact-email {
+                justify-content: center;
+            }
+
+            .bmi-value {
+                font-size: 2rem;
+            }
+
+            .bmi-category {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header sticky">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" class="text-logo">
+                    <h1>OnlineToolsHub</h1>
+                    <p class="tagline">Smart & Simple Solutions</p>
+                </a>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-image">
+            <img src="assets/bmi-calculator-hero.jpg" alt="BMI Calculator Background">
+        </div>
+        <div class="hero-content">
+            <h2>BMI Calculator</h2>
+            <p class="subheading">Calculate your Body Mass Index to understand your weight status and potential health risks.</p>
+        </div>
+    </section>
+
+    <section class="calculator-section">
+        <div class="container">
+            <h2>Calculate Your BMI</h2>
+            <div class="calculator-container">
+                <div class="calculator-grid">
+                    <div class="calculator-form">
+                        <div class="units-toggle">
+                            <button id="metric-btn" class="active">Metric (kg, cm)</button>
+                            <button id="imperial-btn">Imperial (lbs, in)</button>
+                        </div>
+                        
+                        <div id="metric-inputs">
+                            <div class="input-group">
+                                <label for="height-cm">Height (cm)</label>
+                                <input type="number" id="height-cm" placeholder="Enter height in cm" min="100" max="300" step="0.1" value="170">
+                            </div>
+                            <div class="input-group">
+                                <label for="weight-kg">Weight (kg)</label>
+                                <input type="number" id="weight-kg" placeholder="Enter weight in kg" min="20" max="300" step="0.1" value="70">
+                            </div>
+                        </div>
+                        
+                        <div id="imperial-inputs" style="display: none;">
+                            <div class="input-group">
+                                <label for="height-ft">Height (ft)</label>
+                                <input type="number" id="height-ft" placeholder="Feet" min="3" max="8" step="1" value="5">
+                            </div>
+                            <div class="input-group">
+                                <label for="height-in">Height (in)</label>
+                                <input type="number" id="height-in" placeholder="Inches" min="0" max="11" step="1" value="7">
+                            </div>
+                            <div class="input-group">
+                                <label for="weight-lbs">Weight (lbs)</label>
+                                <input type="number" id="weight-lbs" placeholder="Enter weight in lbs" min="50" max="700" step="0.1" value="154">
+                            </div>
+                        </div>
+                        
+                        <button id="calculate-btn" class="btn-primary">
+                            <i class="fas fa-calculator"></i> Calculate BMI
+                        </button>
+                    </div>
+                    <div class="calculator-info">
+                        <h3>About BMI</h3>
+                        <p>Body Mass Index (BMI) is a measure of body fat based on height and weight that applies to adult men and women.</p>
+                        <div class="highlight">
+                            <p><strong>BMI Categories:</strong></p>
+                            <ul style="list-style-type: none; margin-top: 10px;">
+                                <li><span style="color: var(--warning)">Underweight:</span> BMI &lt; 18.5</li>
+                                <li><span style="color: var(--accent)">Normal weight:</span> BMI 18.5–24.9</li>
+                                <li><span style="color: var(--warning)">Overweight:</span> BMI 25–29.9</li>
+                                <li><span style="color: var(--danger)">Obese:</span> BMI ≥ 30</li>
+                            </ul>
+                        </div>
+                        <div class="highlight" style="margin-top: 20px;">
+                            <p><strong>Health Implications:</strong></p>
+                            <ul style="list-style-type: none; margin-top: 10px;">
+                                <li>BMI is a screening tool but not diagnostic</li>
+                                <li>Higher BMI may indicate higher body fatness</li>
+                                <li>Consult a healthcare provider for assessment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results" id="results" style="display: none;">
+                    <h3>Your BMI Results</h3>
+                    <div class="bmi-value" id="bmi-value">22.5</div>
+                    <div class="bmi-category normal" id="bmi-category">Normal weight</div>
+                    
+                    <div class="bmi-scale">
+                        <div class="scale-segment scale-underweight">Underweight<br>&lt;18.5</div>
+                        <div class="scale-segment scale-normal">Normal<br>18.5-24.9</div>
+                        <div class="scale-segment scale-overweight">Overweight<br>25-29.9</div>
+                        <div class="scale-segment scale-obese">Obese<br>≥30</div>
+                    </div>
+                    
+                    <div class="bmi-info">
+                        <p>BMI is a useful measurement for most people over 18 years old. However, it is only an estimate and can't tell how much of your weight is muscle versus fat.</p>
+                        <p>For a more accurate assessment of your health, consult with a healthcare provider who can evaluate other factors like muscle mass, bone density, and overall lifestyle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-about">
+                <h3>About OnlineToolsHub</h3>
+                <p>We provide free, simple online tools to help with your daily calculations and conversions. No registration required, just instant results.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Popular Calculators</h3>
+                <ul>
+                    <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                    <li><a href="vat-calculator.html">VAT Calculator</a></li>
+                    <li><a href="sip-calculator.html">SIP Calculator</a></li>
+                    <li><a href="calorie-calculator.html">Calorie Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <a href="mailto:sidbatala@gmail.com" class="contact-email">
+                    <i class="fas fa-envelope"></i> sidbatala@gmail.com
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> OnlineToolsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // BMI Calculator functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const metricBtn = document.getElementById('metric-btn');
+            const imperialBtn = document.getElementById('imperial-btn');
+            const metricInputs = document.getElementById('metric-inputs');
+            const imperialInputs = document.getElementById('imperial-inputs');
+            const calculateBtn = document.getElementById('calculate-btn');
+            const resultsDiv = document.getElementById('results');
+            const bmiValue = document.getElementById('bmi-value');
+            const bmiCategory = document.getElementById('bmi-category');
+            
+            // Toggle between metric and imperial units
+            metricBtn.addEventListener('click', function() {
+                metricBtn.classList.add('active');
+                imperialBtn.classList.remove('active');
+                metricInputs.style.display = 'block';
+                imperialInputs.style.display = 'none';
+                calculateBMI();
+            });
+            
+            imperialBtn.addEventListener('click', function() {
+                imperialBtn.classList.add('active');
+                metricBtn.classList.remove('active');
+                metricInputs.style.display = 'none';
+                imperialInputs.style.display = 'block';
+                calculateBMI();
+            });
+            
+            // Calculate BMI
+            function calculateBMI() {
+                let height, weight, bmi;
+                
+                if (metricBtn.classList.contains('active')) {
+                    // Metric calculation
+                    height = parseFloat(document.getElementById('height-cm').value) / 100; // convert cm to m
+                    weight = parseFloat(document.getElementById('weight-kg').value);
+                    
+                    if (height <= 0 || weight <= 0) {
+                        alert('Please enter valid height and weight values');
+                        return;
+                    }
+                    
+                    bmi = weight / (height * height);
+                } else {
+                    // Imperial calculation
+                    const feet = parseFloat(document.getElementById('height-ft').value);
+                    const inches = parseFloat(document.getElementById('height-in').value);
+                    weight = parseFloat(document.getElementById('weight-lbs').value);
+                    
+                    if ((feet <= 0 && inches <= 0) || weight <= 0) {
+                        alert('Please enter valid height and weight values');
+                        return;
+                    }
+                    
+                    height = (feet * 12) + inches; // total height in inches
+                    bmi = (weight / (height * height)) * 703;
+                }
+                
+                // Update results
+                bmiValue.textContent = bmi.toFixed(1);
+                
+                // Determine category
+                let category, categoryClass;
+                if (bmi < 18.5) {
+                    category = 'Underweight';
+                    categoryClass = 'underweight';
+                } else if (bmi >= 18.5 && bmi < 25) {
+                    category = 'Normal weight';
+                    categoryClass = 'normal';
+                } else if (bmi >= 25 && bmi < 30) {
+                    category = 'Overweight';
+                    categoryClass = 'overweight';
+                } else {
+                    category = 'Obese';
+                    categoryClass = 'obese';
+                }
+                
+                // Update category display
+                bmiCategory.textContent = category;
+                bmiCategory.className = 'bmi-category ' + categoryClass;
+                
+                // Show results
+                resultsDiv.style.display = 'block';
+                
+                // Scroll to results
+                resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            
+            // Calculate on button click
+            calculateBtn.addEventListener('click', calculateBMI);
+            
+            // Calculate on Enter key press
+            document.getElementById('height-cm').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') calculateBMI();
+            });
+            
+            document.getElementById('weight-kg').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') calculateBMI();
+            });
+            
+            document.getElementById('height-ft').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') calculateBMI();
+            });
+            
+            document.getElementById('height-in').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') calculateBMI();
+            });
+            
+            document.getElementById('weight-lbs').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') calculateBMI();
+            });
+            
+            // Initial calculation
+            calculateBMI();
+        });
+    </script>
+</body>
+</html>
